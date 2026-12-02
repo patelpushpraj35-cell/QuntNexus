@@ -92,6 +92,8 @@ Open [http://localhost:3000](http://localhost:3000) in your web browser.
 2. Deploy the `quantnexus-api` web service and copy its public URL. Verify it by opening `<backend-url>/health`.
 3. In the Vercel project settings, add `NEXT_PUBLIC_API_URL` with the backend URL (no trailing slash), then redeploy the frontend.
 
+The backend allows the production Vercel domain and this project's Vercel deployment URLs. If the Vercel project or team slug changes, update the CORS settings in `backend/app/config.py`.
+
 The Render Blueprint uses a free instance with local SQLite and uploads. This is suitable for a demo only: its filesystem is ephemeral, so user data and uploads may be lost when the service is replaced. Free instances can also spin down between requests. Use persistent database and file storage for production data.
 
 ---
