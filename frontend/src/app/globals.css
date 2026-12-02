@@ -1,0 +1,394 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   QUANTNEXUS PREMIUM DESIGN SYSTEM
+   Light Quantum Theme — Production Ready
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+:root {
+  /* ── Quantum Colour Palette ── */
+  --q-bg:           #F7F8FC;
+  --q-surface:      #FFFFFF;
+  --q-surface-2:    #F8FAFF;
+  --q-primary:      #4F46E5;
+  --q-primary-hover:#4338CA;
+  --q-secondary:    #7C3AED;
+  --q-accent:       #06B6D4;
+  --q-accent-2:     #8B5CF6;
+
+  --q-text-1:       #0F172A;
+  --q-text-2:       #334155;
+  --q-text-3:       #64748B;
+  --q-text-4:       #94A3B8;
+
+  --q-border:       rgba(99, 102, 241, 0.15);
+  --q-border-2:     rgba(99, 102, 241, 0.08);
+  --q-shadow-sm:    0 2px 8px rgba(79, 70, 229, 0.08);
+  --q-shadow-md:    0 4px 24px rgba(79, 70, 229, 0.12);
+  --q-shadow-lg:    0 8px 40px rgba(79, 70, 229, 0.18);
+  --q-shadow-glow:  0 0 32px rgba(79, 70, 229, 0.25);
+
+  --q-success:      #059669;
+  --q-success-bg:   #ECFDF5;
+  --q-error:        #DC2626;
+  --q-error-bg:     #FEF2F2;
+  --q-warning:      #D97706;
+  --q-warning-bg:   #FFFBEB;
+  --q-info:         #0284C7;
+  --q-info-bg:      #EFF6FF;
+
+  /* ── Gradient stops ── */
+  --grad-primary:   linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%);
+  --grad-accent:    linear-gradient(135deg, #06B6D4 0%, #4F46E5 100%);
+  --grad-hero:      linear-gradient(135deg, #EEF2FF 0%, #F5F3FF 50%, #E0F2FE 100%);
+  --grad-card:      linear-gradient(145deg, rgba(255,255,255,0.9) 0%, rgba(248,250,255,0.95) 100%);
+
+  /* ── Radius ── */
+  --r-sm:  8px;
+  --r-md:  12px;
+  --r-lg:  16px;
+  --r-xl:  20px;
+  --r-2xl: 24px;
+  --r-3xl: 32px;
+}
+
+/* Dark mode overrides */
+.dark {
+  --q-bg:        #090d16;
+  --q-surface:   #111827;
+  --q-surface-2: #1E293B;
+  --q-text-1:    #F8FAFC;
+  --q-text-2:    #CBD5E1;
+  --q-text-3:    #94A3B8;
+  --q-text-4:    #475569;
+  --q-border:    rgba(99, 102, 241, 0.2);
+  --q-border-2:  rgba(99, 102, 241, 0.1);
+  --q-shadow-md: 0 4px 24px rgba(0, 0, 0, 0.5);
+  --grad-hero:   linear-gradient(135deg, #0F172A 0%, #1E1B4B 50%, #0C1A2E 100%);
+  --grad-card:   linear-gradient(145deg, rgba(17,24,39,0.9) 0%, rgba(30,41,59,0.95) 100%);
+}
+
+/* ── Base ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--q-bg);
+  color: var(--q-text-1);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+::selection {
+  color: #fff;
+  background: #4F46E5;
+}
+
+:focus-visible {
+  outline: 2px solid #6366F1;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ── Premium Scrollbar ── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: rgba(99, 102, 241, 0.3);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(99, 102, 241, 0.6);
+}
+
+/* ============================================================
+   COMPONENT LIBRARY
+   ============================================================ */
+
+@layer components {
+
+  /* ── BUTTONS ── */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 font-semibold rounded-xl transition-all duration-200 select-none cursor-pointer;
+  }
+  .btn-sm    { @apply px-3 py-1.5 text-xs; }
+  .btn-md    { @apply px-5 py-2.5 text-sm; }
+  .btn-lg    { @apply px-7 py-3.5 text-base; }
+
+  .btn-primary {
+    @apply btn btn-md text-white;
+    background: var(--grad-primary);
+    box-shadow: 0 4px 16px rgba(79,70,229,0.35), 0 1px 2px rgba(0,0,0,0.1);
+  }
+  .btn-primary:hover {
+    @apply scale-[1.02];
+    box-shadow: 0 6px 24px rgba(79,70,229,0.45), 0 2px 4px rgba(0,0,0,0.12);
+  }
+  .btn-primary:active { @apply scale-[0.98]; }
+
+  .btn-secondary {
+    @apply btn btn-md bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 border;
+    border-color: var(--q-border);
+    box-shadow: var(--q-shadow-sm);
+  }
+  .btn-secondary:hover {
+    @apply bg-indigo-50 dark:bg-slate-700 scale-[1.01];
+    border-color: rgba(99,102,241,0.3);
+  }
+
+  .btn-ghost {
+    @apply btn btn-md text-indigo-600 dark:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-950/40;
+  }
+
+  .btn-danger {
+    @apply btn btn-md bg-red-500 hover:bg-red-600 text-white;
+    box-shadow: 0 4px 16px rgba(220,38,38,0.25);
+  }
+
+  .btn-success {
+    @apply btn btn-md bg-emerald-500 hover:bg-emerald-600 text-white;
+    box-shadow: 0 4px 16px rgba(5,150,105,0.25);
+  }
+
+  /* ── CARDS ── */
+  .card {
+    @apply rounded-2xl bg-white dark:bg-slate-900 border;
+    border-color: var(--q-border);
+    box-shadow: var(--q-shadow-md);
+    background: var(--grad-card);
+  }
+
+  .card-hover {
+    @apply card transition-all duration-300 hover:-translate-y-1;
+    &:hover { box-shadow: var(--q-shadow-lg); }
+  }
+
+  .card-glass {
+    @apply rounded-2xl backdrop-blur-md border;
+    background: rgba(255,255,255,0.75);
+    border-color: var(--q-border);
+    box-shadow: var(--q-shadow-md);
+  }
+  .dark .card-glass {
+    background: rgba(17,24,39,0.75);
+  }
+
+  .card-metric {
+    @apply card p-5 space-y-1;
+  }
+
+  /* ── STATUS BADGES ── */
+  .badge {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold;
+  }
+  .badge-indigo  { @apply badge bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300; }
+  .badge-green   { @apply badge bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300; }
+  .badge-red     { @apply badge bg-red-100 text-red-700 dark:bg-red-950 dark:text-red-300; }
+  .badge-amber   { @apply badge bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300; }
+  .badge-purple  { @apply badge bg-purple-100 text-purple-700 dark:bg-purple-950 dark:text-purple-300; }
+  .badge-cyan    { @apply badge bg-cyan-100 text-cyan-700 dark:bg-cyan-950 dark:text-cyan-300; }
+  .badge-slate   { @apply badge bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400; }
+
+  /* ── INPUTS ── */
+  .input {
+    @apply w-full px-4 py-2.5 rounded-xl text-sm font-medium outline-none transition-all border;
+    background: var(--q-surface);
+    color: var(--q-text-1);
+    border-color: var(--q-border);
+  }
+  .input:focus {
+    border-color: var(--q-primary);
+    box-shadow: 0 0 0 3px rgba(79,70,229,0.12);
+  }
+  .input::placeholder { color: var(--q-text-4); }
+
+  /* ── SECTION HEADER ── */
+  .section-label {
+    @apply text-xs font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400 mb-1;
+  }
+  .section-title {
+    @apply text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white;
+  }
+
+  /* ── GRADIENT TEXT ── */
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--grad-primary);
+  }
+  .text-gradient-accent {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--grad-accent);
+  }
+
+  /* ── HERO BLOB ── */
+  .hero-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.18;
+    pointer-events: none;
+  }
+
+  /* ── PROGRESS RING ── */
+  .progress-ring-container {
+    @apply relative inline-flex items-center justify-center;
+  }
+
+  /* ── STAT PILL ── */
+  .stat-pill {
+    @apply flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold;
+    background: rgba(99,102,241,0.08);
+    color: var(--q-primary);
+    border: 1px solid rgba(99,102,241,0.15);
+  }
+
+  /* ── SIDEBAR NAV ITEM ── */
+  .nav-item {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 cursor-pointer;
+    color: var(--q-text-3);
+  }
+  .nav-item:hover {
+    background: rgba(99,102,241,0.08);
+    color: var(--q-primary);
+  }
+  .nav-item.active {
+    background: rgba(99,102,241,0.12);
+    color: var(--q-primary);
+    font-weight: 600;
+    box-shadow: inset 3px 0 0 var(--q-primary);
+  }
+
+  /* ── QUANTUM GLOW ── */
+  .quantum-glow {
+    box-shadow: 0 0 20px rgba(99,102,241,0.3), 0 0 40px rgba(99,102,241,0.15);
+  }
+
+  /* ── TABLE ── */
+  .q-table { @apply w-full text-sm; }
+  .q-table th {
+    @apply px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider;
+    color: var(--q-text-3);
+    background: rgba(99,102,241,0.04);
+  }
+  .q-table td { @apply px-4 py-3 border-t; border-color: var(--q-border-2); }
+  .q-table tr:hover td { background: rgba(99,102,241,0.03); }
+}
+
+/* ============================================================
+   ANIMATIONS
+   ============================================================ */
+
+@keyframes quantum-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.7; transform: scale(1.05); }
+}
+
+@keyframes orbit {
+  from { transform: rotate(0deg) translateX(14px) rotate(0deg); }
+  to   { transform: rotate(360deg) translateX(14px) rotate(-360deg); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-8px); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.95); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.animate-quantum-pulse { animation: quantum-pulse 2.5s ease-in-out infinite; }
+.animate-orbit         { animation: orbit 4s linear infinite; }
+.animate-float         { animation: float 4s ease-in-out infinite; }
+.animate-spin-slow     { animation: spin-slow 8s linear infinite; }
+.animate-fade-in-up    { animation: fade-in-up 0.4s ease-out both; }
+.animate-scale-in      { animation: scale-in 0.3s ease-out both; }
+
+/* ── Shimmer Loading ── */
+.shimmer {
+  background: linear-gradient(90deg, #E8ECF8 25%, #F0F4FF 50%, #E8ECF8 75%);
+  background-size: 400% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+.dark .shimmer {
+  background: linear-gradient(90deg, #1E293B 25%, #334155 50%, #1E293B 75%);
+  background-size: 400% 100%;
+}
+
+/* ── Stagger Children ── */
+.stagger > *:nth-child(1) { animation-delay: 0ms; }
+.stagger > *:nth-child(2) { animation-delay: 60ms; }
+.stagger > *:nth-child(3) { animation-delay: 120ms; }
+.stagger > *:nth-child(4) { animation-delay: 180ms; }
+.stagger > *:nth-child(5) { animation-delay: 240ms; }
+.stagger > *:nth-child(6) { animation-delay: 300ms; }
+
+/* ── Upload Dropzone ── */
+.dropzone {
+  @apply rounded-2xl border-2 border-dashed p-10 text-center transition-all cursor-pointer;
+  border-color: rgba(99,102,241,0.3);
+  background: rgba(99,102,241,0.03);
+}
+.dropzone:hover, .dropzone.active {
+  border-color: var(--q-primary);
+  background: rgba(99,102,241,0.07);
+}
+
+/* ── Quiz Option ── */
+.quiz-option {
+  @apply w-full flex items-start gap-3 p-4 rounded-xl border text-left transition-all cursor-pointer;
+  border-color: var(--q-border);
+  background: var(--q-surface);
+}
+.quiz-option:hover:not(:disabled) {
+  border-color: rgba(99,102,241,0.4);
+  background: rgba(99,102,241,0.04);
+}
+.quiz-option.selected {
+  border-color: var(--q-primary);
+  background: rgba(79,70,229,0.08);
+}
+.quiz-option.correct {
+  border-color: var(--q-success);
+  background: var(--q-success-bg);
+}
+.quiz-option.incorrect {
+  border-color: var(--q-error);
+  background: var(--q-error-bg);
+}

@@ -1,0 +1,14 @@
+.env
+**/.env
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+node_modules/
+.next/
+*.db-journal
+*.db
+*.sqlite
+*.sqlite3
+*.tsbuildinfo
+backend/uploads/
