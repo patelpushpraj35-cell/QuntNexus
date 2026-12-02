@@ -1,4 +1,4 @@
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "";
+const API_BASE_URL = (process.env.NEXT_PUBLIC_API_URL || "").replace(/\/+$/, "");
 
 export function getStoredToken(): string | null {
   if (typeof window === "undefined") return null;
@@ -21,6 +21,12 @@ export async function apiRequest<T = any>(
   endpoint: string,
   options: RequestInit = {}
 ): Promise<T> {
+  if (!API_BASE_URL && process.env.NODE_ENV === "production" && endpoint.startsWith("/api/")) {
+    throw new Error(
+      "Backend API is not configured. Set NEXT_PUBLIC_API_URL to the deployed FastAPI base URL."
+    );
+  }
+
   const token = getStoredToken();
   const headers: Record<string, string> = {
     ...(options.headers as Record<string, string>),

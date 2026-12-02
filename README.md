@@ -86,6 +86,14 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000) in your web browser.
 
+### 4. Deploy the demo backend to Render
+
+1. Connect this GitHub repository to Render and create a Blueprint from `render.yaml`.
+2. Deploy the `quantnexus-api` web service and copy its public URL. Verify it by opening `<backend-url>/health`.
+3. In the Vercel project settings, add `NEXT_PUBLIC_API_URL` with the backend URL (no trailing slash), then redeploy the frontend.
+
+The Render Blueprint uses a free instance with local SQLite and uploads. This is suitable for a demo only: its filesystem is ephemeral, so user data and uploads may be lost when the service is replaced. Free instances can also spin down between requests. Use persistent database and file storage for production data.
+
 ---
 
 ## 🔐 Pre-Seeded Local Accounts
